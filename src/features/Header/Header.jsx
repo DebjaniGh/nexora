@@ -1,0 +1,89 @@
+import { useState } from "react";
+import "./Header.css";
+
+const desktopNavLinks = [
+  { label: "AI Servers", href: "/ai-search" },
+  { label: "Workstations", href: "/workstation" },
+  { label: "Storage", href: "/storage" },
+];
+
+export function Header() {
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isUserMenuOpen, setUserMenuOpen] = useState(false);
+  return (
+    <>
+      {/* Logo     Navigation Links          Carticon UserMenu */}
+      <header className="navbar">
+        <div className="logo">NEXORA</div>
+
+        {/* Desktop Navigation starts */}
+        <div className="desktop-nav">
+          <nav className="desktop-links">
+            {desktopNavLinks.map(({ label, href }) => (
+              <a key={label} href={href}>
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="desktop-actions">
+            <button className="cart-icon">🛒</button>
+            <button
+              className="usermenu-btn"
+              onClick={() => setUserMenuOpen((open) => !open)}
+            >
+              👤
+            </button>
+            {isUserMenuOpen && (
+              <div className="user-dropdown">
+                <button className="login-btn">Login</button>
+                <button className="signup-btn">Sign Up</button>
+              </div>
+            )}
+          </div>
+        </div>
+        {/* Desktop Navigation ends */}
+
+        {/* when you click on this on a mobile layout, 
+        it will display the nav links and actions buttons */}
+        <button
+          className="hamburger"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          ☰
+        </button>
+
+        {/* Mobile Navigation starts */}
+        {isMobileMenuOpen && (
+          <nav className="mobile-nav">
+            <div className="mobile-primary-links">
+              {desktopNavLinks.map(({ label, href }) => (
+                <a key={label} href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div className="mobile-utility-links">
+              <a href="/cart"> 🛒</a>
+              <div className="mobile-user-menu">
+                <button
+                  className="usermenu-btn"
+                  onClick={() => setUserMenuOpen((open) => !open)}
+                >
+                  👤
+                </button>
+                {isUserMenuOpen && (
+                  <div className="user-dropdown-mobile">
+                    <button className="login-btn">Login</button>
+                    <button className="signup-btn">Sign Up</button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </nav>
+        )}
+        {/* Mobile Navigation ends */}
+      </header>
+    </>
+  );
+}

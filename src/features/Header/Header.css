@@ -1,0 +1,152 @@
+.navbar {
+  display: flex;
+  padding: 16px 24px;
+  background-color: rgb(231, 229, 229);
+  align-items: center;
+  border-bottom: 0.2px solid rgb(214, 212, 212);
+  border-radius: 4px;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+  color: rgb(38, 33, 33);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.desktop-nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.desktop-links {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 24px;
+}
+
+.desktop-links a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #3b3838;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.desktop-links a:hover {
+  color: #3b6863;
+}
+
+.desktop-actions {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.user-dropdown {
+  display: flex;
+  flex-direction: column;
+  border: 0.8px solid #ccc;
+  background-color: rgb(231, 229, 229);
+  gap: 8px;
+  align-items: flex-end;
+  position: absolute;
+  top: 100%;
+  transform: translateY(20%);
+  right: 0;
+  width: 100%;
+}
+
+.user-dropdown-mobile {
+  display: flex;
+  flex-direction: column;
+  border: 0.8px solid #ccc;
+  background-color: rgb(231, 229, 229);
+  gap: 8px;
+  align-items: flex-start;
+  position: absolute;
+  top: 100%;
+  transform: translateY(20%);
+  left: 0;
+  width: 100%;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  color: black;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cart-icon {
+  background-color: #0699e3;
+  border: 0.2px solid rgb(116, 153, 186);
+  color: rgb(26, 26, 26);
+}
+
+.cart-icon:hover {
+  background-color: rgb(116, 153, 186);
+}
+
+.usermenu-btn {
+  background-color: rgb(154, 170, 185);
+  border: 0.2px solid rgb(113, 124, 134);
+}
+
+.usermenu-btn:hover {
+  background-color: rgb(140, 148, 155);
+}
+
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 24px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgb(231, 229, 229);
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-nav a {
+    text-decoration: none;
+    color: #3b3838;
+    font-size: 0.8rem;
+    font-weight: 550;
+    transition: color 0.3s ease;
+    padding: 10px 0;
+  }
+
+  .mobile-nav a:hover {
+    color: rgb(48, 138, 166);
+  }
+}
