@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import cartIcon from "../../assets/shopping-cart.png";
+import { CartContext } from "../../context/CartContext";
 import "./Header.css";
 
 const desktopNavLinks = [
@@ -8,9 +9,10 @@ const desktopNavLinks = [
   { label: "Storage", href: "/storage" },
 ];
 
-export function Header({ cart }) {
+export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
+  const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
   return (
     <>

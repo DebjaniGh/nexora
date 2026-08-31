@@ -1,12 +1,9 @@
 import "./ProductCard.css";
+import { CartContext } from "../../context/CartContext";
+import { useContext } from "react";
 
-export function ProductCard({
-  product,
-  cart,
-  addToCart,
-  increaseQty,
-  decreaseQty,
-}) {
+export function ProductCard({ product }) {
+  const { cart, addToCart, increaseQty, decreaseQty } = useContext(CartContext);
   const cartItem = cart.find((item) => item.id === product.id);
 
   return (
