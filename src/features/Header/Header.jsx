@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import cartIcon from "../../assets/shopping-cart.png";
 import { CartContext } from "../../context/CartContext";
 import "./Header.css";
+import { CartPanel } from "./CartPanel";
 
 const desktopNavLinks = [
   { label: "AI Servers", href: "/ai-search" },
@@ -10,10 +11,15 @@ const desktopNavLinks = [
 ];
 
 export function Header() {
+  // state
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
+  const [isCartPanelOpen, setCartPanelOpen] = useState(false);
+
   const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
+
+  // JSX
   return (
     <>
       {/* Logo     Navigation Links          Carticon UserMenu */}
@@ -31,7 +37,10 @@ export function Header() {
           </nav>
 
           <div className="desktop-actions">
-            <button className="cart-icon">
+            <button
+              className="cart-icon"
+              onClick={() => setCartPanelOpen((open) => !open)}
+            >
               <span>
                 <img
                   className="cart-icon-img"
@@ -41,6 +50,7 @@ export function Header() {
                 {numItems}
               </span>
             </button>
+            {isCartPanelOpen && <CartPanel />}
             <button
               className="usermenu-btn"
               onClick={() => setUserMenuOpen((open) => !open)}

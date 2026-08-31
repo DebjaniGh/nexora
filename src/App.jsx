@@ -35,8 +35,14 @@ export default function App() {
     );
   }
 
+  function deleteItem(id) {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  }
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, increaseQty, decreaseQty }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, increaseQty, decreaseQty, deleteItem }}
+    >
       <Header />
       <Hero />
       <Products />
