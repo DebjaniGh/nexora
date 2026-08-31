@@ -1,0 +1,43 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border: 0.8px solid #ccc;
+  border-radius: 4px;
+  padding: 14px;
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background-color: rgb(234, 232, 232);
+  padding: 10px;
+}
+
+.name-and-desc {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.details {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.call-to-action {
+  display: flex;
+  gap: 10px;
+}
+
+.call-to-action a {
+  border: 0.8px solid #ccc;
+  background-color: #fbfbfb;
+  text-decoration: none;
+  padding: 6px 8px;
+  color: black;
+}
+
+.price {
+  font-size: 1rem;
+  font-weight: 500;
+}

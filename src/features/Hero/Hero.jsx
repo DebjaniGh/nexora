@@ -1,27 +1,3 @@
-/**
- Hero     Mobile - 
-    ┌──────────────────────────┐
-    │      Hero content        │
-    │                          │
-    │      Hero visual         │
-    └──────────────────────────┘
-    Desktop -
-┌──────────────────────────────────────────────────────────────┐    
-│                                                              │
-│  ENTERPRISE AI INFRASTRUCTURE        [server image/visual]   │
-│                                                              │
-│  Built for your most demanding                               │
-│  workloads.                                                  │
-│                                                              │
-│  Power your AI workloads with                                │
-│  enterprise-grade infrastructure.                            │
-│                                                              │
-│  [ Explore AI Servers ]                                      │
-│                                                              │
-└──────────────────────────────────────────────────────────────┘
-
-
- */
 import serverVisual from "../../assets/server.png";
 import "./Hero.css";
 
