@@ -85,13 +85,18 @@ button {
 }
 
 .cart-icon {
-  background-color: #0699e3;
+  background-color: #4bbff9;
   border: 0.2px solid rgb(116, 153, 186);
   color: rgb(26, 26, 26);
 }
 
 .cart-icon:hover {
-  background-color: rgb(116, 153, 186);
+  background-color: rgb(184, 210, 232);
+}
+
+.cart-icon-img {
+  width: 20px;
+  height: 20px;
 }
 
 .usermenu-btn {

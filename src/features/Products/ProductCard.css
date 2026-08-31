@@ -26,17 +26,26 @@
 
 .call-to-action {
   display: flex;
-  gap: 10px;
+  gap: 14px;
 }
 
-.call-to-action a {
+.call-to-action button {
   border: 0.8px solid #ccc;
-  background-color: #fbfbfb;
-  text-decoration: none;
-  padding: 6px 8px;
-  color: black;
+  background-color: #909090;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: rgb(255, 255, 255);
 }
 
+.qty-controls {
+  display: flex;
+  gap: 14px;
+}
+
+.qty-controls span {
+  text-align: center;
+}
 .price {
   font-size: 1rem;
   font-weight: 500;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import cartIcon from "../../assets/shopping-cart.png";
 import "./Header.css";
 
 const desktopNavLinks = [
@@ -7,9 +8,10 @@ const desktopNavLinks = [
   { label: "Storage", href: "/storage" },
 ];
 
-export function Header() {
+export function Header({ cart }) {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
+  const numItems = cart.reduce((total, item) => total + item.qty, 0);
   return (
     <>
       {/* Logo     Navigation Links          Carticon UserMenu */}
@@ -27,7 +29,16 @@ export function Header() {
           </nav>
 
           <div className="desktop-actions">
-            <button className="cart-icon">🛒</button>
+            <button className="cart-icon">
+              <span>
+                <img
+                  className="cart-icon-img"
+                  src={cartIcon}
+                  alt="shopping-cart"
+                />
+                {numItems}
+              </span>
+            </button>
             <button
               className="usermenu-btn"
               onClick={() => setUserMenuOpen((open) => !open)}

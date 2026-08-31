@@ -1,6 +1,14 @@
 import "./ProductCard.css";
 
-export function ProductCard({ product }) {
+export function ProductCard({
+  product,
+  cart,
+  addToCart,
+  increaseQty,
+  decreaseQty,
+}) {
+  const cartItem = cart.find((item) => item.id === product.id);
+
   return (
     <div className="product-card">
       <img className="product-img" src={product.image} alt={product.name} />
@@ -19,8 +27,17 @@ export function ProductCard({ product }) {
       <p className="price">{`Rs. ${product.price}`}</p>
 
       <div className="call-to-action">
-        <a href="/view-details">View Details</a>
-        <a href="/compare">Add To Compare</a>
+        {!cartItem && (
+          <button onClick={() => addToCart(product)}>Add to Cart</button>
+        )}
+        {cartItem && (
+          <div className="qty-controls">
+            <button onClick={() => decreaseQty(product.id)}>-</button>
+            <span>{cartItem.qty}</span>
+            <button onClick={() => increaseQty(product.id)}>+</button>
+          </div>
+        )}
+        <button> Compare</button>
       </div>
     </div>
   );
