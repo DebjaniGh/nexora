@@ -9,6 +9,13 @@
   background-color: rgb(234, 233, 233);
 }
 
+.empty-msg {
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 .cart-panel button {
   padding: 8px 10px;
   border: 0.8px solid #ccc;
