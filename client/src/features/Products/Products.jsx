@@ -4,6 +4,7 @@ import { ProductCard } from "./ProductCard";
 import { useQuery } from "@tanstack/react-query";
 
 async function fetchProducts() {
+  const url = "https://fakestoreapi.com/products";
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -14,8 +15,6 @@ async function fetchProducts() {
 }
 
 export function Products() {
-  const url = "https://fakestoreapi.com/products";
-
   const {
     data: products,
     isLoading,
