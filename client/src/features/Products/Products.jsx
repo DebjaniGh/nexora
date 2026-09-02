@@ -1,10 +1,9 @@
 import "./Products.css";
-// import { products } from "../../data/products";
 import { ProductCard } from "./ProductCard";
 import { useQuery } from "@tanstack/react-query";
 
 async function fetchProducts() {
-  const url = "https://fakestoreapi.com/products";
+  const url = "http://localhost:3000/api/products/";
   const response = await fetch(url);
 
   if (!response.ok) {
