@@ -1,6 +1,7 @@
 import "./ProductCard.css";
 import { CartContext } from "../../context/CartContext";
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 
 export function ProductCard({ product }) {
   const { cart, addToCart, increaseQty, decreaseQty } = useContext(CartContext);
@@ -35,6 +36,9 @@ export function ProductCard({ product }) {
           </div>
         )}
         <button> Compare</button>
+        <button>
+          <Link to={`/products/${product.id}`}>View Details</Link>
+        </button>
       </div>
     </div>
   );
