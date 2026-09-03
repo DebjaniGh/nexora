@@ -41,6 +41,7 @@ export async function findOne(req, res) {
   }
 }
 
+// POST call to create a new product
 export async function createProduct(req, res) {
   try {
     const {
@@ -112,6 +113,7 @@ function hasInvalidField(fieldsToBeUpdated) {
   return hasInvalidField;
 }
 
+// PATCH call to update a resource
 export async function updateProduct(req, res) {
   try {
     /*the sql will be:
@@ -155,7 +157,7 @@ export async function updateProduct(req, res) {
       .map((field, index) => `"${field}" = $${index + 1}`)
       .join(", "); // convert the array into a string
 
-    /* setClause = "price = $1, memory = $2" */
+    /* setClause = "price" = $1, "memory" = $2 */
 
     const queryValues = Object.values(updates);
     /* queryValues = [29000, "2TB"] */
@@ -168,7 +170,6 @@ export async function updateProduct(req, res) {
   SET ${setClause}
   WHERE id = ${idPlaceholder}
   RETURNING *;`;
-
     const result = await pool.query(sql, queryValues);
 
     if (result.rowCount === 0) {
@@ -180,5 +181,27 @@ export async function updateProduct(req, res) {
     res.status(200).json(result.rows[0]);
   } catch (error) {
     return res.status(500).json({ error: "Failed to update product" });
+  }
+}
+
+export async function deleteProduct(req, res) {
+  try {
+    const { id } = req.params;
+
+    /* sql = DELETE FROM products 
+  WHERE id = $1 
+  RETURNING *
+   */
+    const sql = `DELETE FROM products WHERE id = $1 RETURNING *`;
+    const result = await pool.query(sql, [id]);
+
+    if (result.rows.length === 0) {
+      return res
+        .status(404)
+        .json({ error: `Could not find product with given product ID ${id}` });
+    }
+    res.status(200).json(result.rows[0]); // shows the deleted product
+  } catch (error) {
+    return res.status(500).json({ error: "Failed to delete product" });
   }
 }

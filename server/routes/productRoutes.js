@@ -4,6 +4,7 @@ import {
   findOne,
   createProduct,
   updateProduct,
+  deleteProduct,
 } from "../controllers/productController.js";
 
 const router = express.Router();
@@ -15,4 +16,5 @@ router.get("/:id", findOne);
 router.post("/", createProduct);
 router.patch("/:id", updateProduct);
 
+router.delete("/:id", deleteProduct);
 export default router;
