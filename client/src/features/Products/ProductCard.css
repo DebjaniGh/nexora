@@ -38,6 +38,16 @@
   color: rgb(255, 255, 255);
 }
 
+.view-details-btn {
+  border: 0.8px solid #ccc;
+  background-color: #909090;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+}
+
 .qty-controls {
   display: flex;
   gap: 14px;

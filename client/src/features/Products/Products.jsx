@@ -1,26 +1,20 @@
 import "./Products.css";
 import { ProductCard } from "./ProductCard";
 import { useQuery } from "@tanstack/react-query";
-
-async function fetchProducts() {
-  const url = "http://localhost:3000/api/products/";
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("failed to load data.");
-  }
-
-  return response.json();
-}
+import { useSearchParams } from "react-router-dom";
+import { fetchProducts } from "./products-api";
 
 export function Products() {
+  const [searchParam] = useSearchParams();
+  const srchTerm = searchParam.get("search");
+
   const {
     data: products,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["products"],
-    queryFn: fetchProducts,
+    queryKey: ["products", srchTerm],
+    queryFn: () => fetchProducts(srchTerm),
   });
 
   return (

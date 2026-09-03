@@ -3,6 +3,7 @@ import cartIcon from "../../assets/shopping-cart.png";
 import { CartContext } from "../../context/CartContext";
 import "./Header.css";
 import { CartPanel } from "./CartPanel";
+import { useSearchParams } from "react-router-dom";
 
 const desktopNavLinks = [
   { label: "AI Servers", href: "/ai-search" },
@@ -15,6 +16,7 @@ export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
   const [isCartPanelOpen, setCartPanelOpen] = useState(false);
+  const [searchParam, setSearchParams] = useSearchParams();
 
   const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
@@ -37,6 +39,14 @@ export function Header() {
           </nav>
 
           <div className="desktop-actions">
+            <input
+              className="search-products"
+              type="text"
+              placeholder="Search products ..."
+              onChange={(event) =>
+                setSearchParams({ search: event.target.value })
+              }
+            />
             <button
               className="cart-icon"
               onClick={() => setCartPanelOpen((open) => !open)}

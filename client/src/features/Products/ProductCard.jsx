@@ -36,9 +36,10 @@ export function ProductCard({ product }) {
           </div>
         )}
         <button> Compare</button>
-        <button>
-          <Link to={`/products/${product.id}`}>View Details</Link>
-        </button>
+
+        <Link className="view-details-btn" to={`/products/${product.id}`}>
+          View Details
+        </Link>
       </div>
     </div>
   );

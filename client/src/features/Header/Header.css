@@ -46,6 +46,20 @@
   position: relative;
 }
 
+.search-products {
+  padding: 8px 10px;
+  border: 0.5px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  min-width: 200px;
+  transition: border-color 0.3s ease;
+}
+
+.search-products:focus {
+  border-color: #4bbff9;
+}
+
 .user-dropdown {
   display: flex;
   flex-direction: column;
