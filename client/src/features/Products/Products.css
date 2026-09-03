@@ -1,3 +1,52 @@
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.filters-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgb(80, 76, 76);
+}
+
+.category-filter {
+  /*tells the browser "stop drawing this element with its native OS widget styling, 
+  let my CSS take over instead."*/
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 180px;
+  padding: 8px 36px 8px 14px;
+  border: 1px solid rgb(116, 153, 186);
+  border-radius: 6px;
+  background-color: #fff;
+  color: rgb(38, 33, 33);
+  font-size: 0.95rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  /* custom dropdown arrow, drawn in CSS instead of an <img> so it can
+     recolor with the rest of the control via currentColor-free SVG fill */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23747c86'><path fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.25a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z' clip-rule='evenodd'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+.category-filter:hover {
+  border-color: #4bbff9;
+}
+
+.category-filter:focus {
+  outline: none;
+  border-color: #4bbff9;
+  box-shadow: 0 0 0 3px rgba(75, 191, 249, 0.25);
+}
+
 .products {
   margin-top: 10px;
   display: grid;
