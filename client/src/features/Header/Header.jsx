@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import cartIcon from "../../assets/shopping-cart.png";
 import { CartContext } from "../../context/CartContext";
 import "./Header.css";
@@ -16,10 +16,26 @@ export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
   const [isCartPanelOpen, setCartPanelOpen] = useState(false);
-  const [searchParam, setSearchParams] = useSearchParams();
+  const [srchTerm, setSrchTerm] = useState("");
+  const [, setSearchParams] = useSearchParams();
 
   const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (srchTerm) {
+        setSearchParams({ search: srchTerm });
+      } else {
+        setSearchParams({});
+      }
+    }, 500);
+
+    // cleanup fn
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [srchTerm]);
 
   // JSX
   return (
@@ -43,9 +59,8 @@ export function Header() {
               className="search-products"
               type="text"
               placeholder="Search products ..."
-              onChange={(event) =>
-                setSearchParams({ search: event.target.value })
-              }
+              value={srchTerm}
+              onChange={(event) => setSrchTerm(event.target.value)}
             />
             <button
               className="cart-icon"
