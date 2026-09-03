@@ -5,6 +5,8 @@ import { useSearchParams } from "react-router-dom";
 import { fetchProducts } from "./products-api";
 
 export function Products() {
+  // reads the same "?search=" query param Header.jsx writes to —
+  // the URL is the shared store between the two, no context/props needed
   const [searchParam] = useSearchParams();
   const srchTerm = searchParam.get("search");
 
@@ -13,6 +15,8 @@ export function Products() {
     isLoading,
     error,
   } = useQuery({
+    // srchTerm in the key means each search term gets its own cache
+    // entry — otherwise switching terms would show stale cached results
     queryKey: ["products", srchTerm],
     queryFn: () => fetchProducts(srchTerm),
   });

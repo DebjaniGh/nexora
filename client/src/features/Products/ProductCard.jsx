@@ -4,7 +4,11 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 
 export function ProductCard({ product }) {
+  // reads straight from CartContext instead of via props from Products.jsx —
+  // keeps Products.jsx from having to relay cart data it never uses itself
   const { cart, addToCart, increaseQty, decreaseQty } = useContext(CartContext);
+  // presence in the cart flips this card between "Add to Cart"
+  // and the qty +/- controls
   const cartItem = cart.find((item) => item.id === product.id);
 
   return (
@@ -37,6 +41,8 @@ export function ProductCard({ product }) {
         )}
         <button> Compare</button>
 
+        {/* Link, not a <button>/<a> pair — it navigates, so it should be
+            the one focusable element, not a button wrapping an anchor */}
         <Link className="view-details-btn" to={`/products/${product.id}`}>
           View Details
         </Link>

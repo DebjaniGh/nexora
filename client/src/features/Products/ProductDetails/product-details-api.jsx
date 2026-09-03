@@ -1,3 +1,5 @@
+// CRUD helpers for a single product; every function throws on a non-2xx
+// response so React Query's `error` state picks it up automatically
 export async function fetchProduct(id) {
   const url = `http://localhost:3000/api/products/${id}`;
   const response = await fetch(url);

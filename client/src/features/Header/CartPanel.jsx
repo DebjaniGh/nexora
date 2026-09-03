@@ -1,6 +1,9 @@
 import { useContext } from "react";
 import "./CartPanel.css";
 import { CartContext } from "../../context/CartContext";
+// rendered as a sibling of the cart trigger button in Header, not a child of it —
+// nesting it inside the button would make clicks inside the panel bubble up
+// and immediately re-close it
 export function CartPanel() {
   const { cart, increaseQty, decreaseQty, deleteItem } =
     useContext(CartContext);

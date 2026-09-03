@@ -8,6 +8,8 @@ import storageIcon from "../../../assets/tech-icon-002.jpg";
 import { fetchProduct } from "./product-details-api";
 
 export function ProductDetails() {
+  // :id comes from the URL (see routeConfig in App.jsx), not from props —
+  // this page has no parent that "knows" which product to show
   const { id } = useParams();
 
   const {
@@ -25,6 +27,8 @@ export function ProductDetails() {
       {isLoading && <p>Loading ...</p>}
       {error && <p>{error.message}</p>}
 
+      {/* data is undefined until the fetch resolves, so this branch
+          must stay the only place that reads product.<field> */}
       {!isLoading && !error && (
         <div className="product-details">
           <img

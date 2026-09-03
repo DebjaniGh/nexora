@@ -115,6 +115,8 @@ export async function createProduct(req, res) {
   }
 }
 
+// guards against a PATCH body writing to a column that isn't a real
+// product field (e.g. trying to overwrite "id")
 function hasInvalidField(fieldsToBeUpdated) {
   const hasInvalidField = fieldsToBeUpdated.some(
     (field) => !allowedFields.includes(field),

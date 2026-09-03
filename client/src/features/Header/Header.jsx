@@ -17,11 +17,18 @@ export function Header() {
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
   const [isCartPanelOpen, setCartPanelOpen] = useState(false);
   const [srchTerm, setSrchTerm] = useState("");
+  // only the setter is used here — the current "?search=" value is read
+  // by Products.jsx via its own useSearchParams() call, not passed as a prop
   const [, setSearchParams] = useSearchParams();
 
   const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
 
+  // debounce: only push srchTerm into the URL 500ms after the user stops
+  // typing, so Products doesn't refetch on every keystroke. Each keystroke
+  // re-runs the effect, and the cleanup cancels the previous pending timer
+  // before it fires — only the last one in a burst actually calls
+  // setSearchParams.
   useEffect(() => {
     const timer = setTimeout(() => {
       if (srchTerm) {

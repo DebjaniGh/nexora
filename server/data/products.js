@@ -1,3 +1,5 @@
+// seed/reference data only — the live API reads from Postgres via
+// db/pool.js and productController.js, not from this file
 export const products = [
   {
     id: "srv-001",

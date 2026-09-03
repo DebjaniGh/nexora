@@ -5,6 +5,7 @@ import { CartProvider } from "./context/CartContext";
 import { BrowserRouter, useRoutes } from "react-router-dom";
 import { ProductDetails } from "./features/Products/ProductDetails/ProductDetails";
 
+// data-driven route table, fed to useRoutes() instead of nested <Route> JSX
 const routeConfig = [
   {
     path: "/",

@@ -4,7 +4,9 @@ import "./index.css";
 import App from "./App.jsx";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 
-// one QueryClient instance for the application
+// one QueryClient instance for the whole app — it owns the cache all
+// useQuery() calls read/write, so it must be created outside App and
+// provided once here, not per-component
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
