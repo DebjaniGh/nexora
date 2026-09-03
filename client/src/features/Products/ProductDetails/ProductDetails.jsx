@@ -5,17 +5,7 @@ import procIcon from "../../../assets/tech-icon-001.jpg";
 import gpuIcon from "../../../assets/video-card.png";
 import memoryIcon from "../../../assets/tech-icon-008.jpg";
 import storageIcon from "../../../assets/tech-icon-002.jpg";
-
-async function fetchProduct(id) {
-  const url = `http://localhost:3000/api/products/${id}`;
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("failed to load product details");
-  }
-
-  return response.json();
-}
+import { fetchProduct } from "./product-details-api";
 
 export function ProductDetails() {
   const { id } = useParams();
@@ -27,6 +17,7 @@ export function ProductDetails() {
   } = useQuery({
     queryKey: ["product", id], // separate cache data for each product
     queryFn: () => fetchProduct(id),
+    staleTime: 5 * 60 * 1000, // data considered fresh for 5 min
   });
 
   return (
@@ -47,7 +38,6 @@ export function ProductDetails() {
 
             <p className="product-details__info_name">{product.name}</p>
 
-            <br></br>
             <div className="product-details__other_info">
               <div className="product-details__other_info_section">
                 <span>

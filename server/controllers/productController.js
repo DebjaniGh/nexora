@@ -15,7 +15,17 @@ const allowedFields = [
 
 // get all products and return them as JSON
 export async function getProducts(req, res) {
+  const search = req.query.search;
+
   try {
+    if (search) {
+      const result = await pool.query(
+        `SELECT * FROM products WHERE name ILIKE $1`,
+        [`%${search}%`],
+      );
+      return res.json(result.rows);
+    }
+
     const result = await pool.query("SELECT * FROM products");
     res.json(result.rows);
   } catch (error) {
