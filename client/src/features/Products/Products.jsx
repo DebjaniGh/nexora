@@ -68,9 +68,13 @@ export function Products() {
       {error && <p>{error.message}</p>}
       {!isLoading && !error && (
         <div className="products">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {products.length === 0 && (
+            <p className="no-products-msg ">No Products found.</p>
+          )}
+          {products.length > 0 &&
+            products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
         </div>
       )}
     </div>
