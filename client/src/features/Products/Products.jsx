@@ -10,22 +10,22 @@ export function Products() {
   // "search" is read here but written by Header.jsx; "category" is both
   // read and written right here by the <select> below. Either way the URL
   // is the shared store — no context/props needed to pass the value around
-  const [searchParam, setSearchParams] = useSearchParams();
-  const srchTerm = searchParam.get("search") || "";
-  const category = searchParam.get("category") || "";
+  const [queryParam, setQueryParams] = useSearchParams();
+  const srchTerm = queryParam.get("search") || "";
+  const category = queryParam.get("category") || "";
 
   function handleCategoryChange(event) {
     const nextCategory = event.target.value;
     // rebuild params from the current ones so "search" survives —
-    // setSearchParams replaces the whole query string, it doesn't merge
+    // setQueryParams replaces the whole query string, it doesn't merge
     // in just the one key you pass it
-    const nextParams = new URLSearchParams(searchParam);
+    const nextParams = new URLSearchParams(queryParam);
     if (nextCategory) {
       nextParams.set("category", nextCategory);
     } else {
       nextParams.delete("category");
     }
-    setSearchParams(nextParams);
+    setQueryParams(nextParams);
   }
 
   const {
