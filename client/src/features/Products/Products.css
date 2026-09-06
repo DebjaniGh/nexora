@@ -1,3 +1,8 @@
+.all-filters {
+  display: flex;
+  gap: 12px;
+}
+
 .filters {
   display: flex;
   align-items: center;
@@ -7,7 +12,7 @@
 }
 
 .filters-label {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: rgb(80, 76, 76);
 }

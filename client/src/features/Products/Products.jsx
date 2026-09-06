@@ -5,6 +5,10 @@ import { useSearchParams } from "react-router-dom";
 import { fetchProducts } from "./products-api";
 
 const CATEGORIES = ["AI Servers", "Workstations", "Storage"];
+const SORTPRICEVALUES = [
+  { key: "price-asc", value: "Price: Low to High" },
+  { key: "price-desc", value: "Price: High to Low" },
+];
 
 export function Products() {
   // "search" is read here but written by Header.jsx; "category" is both
@@ -13,6 +17,7 @@ export function Products() {
   const [queryParam, setQueryParams] = useSearchParams();
   const srchTerm = queryParam.get("search") || "";
   const category = queryParam.get("category") || "";
+  const sort = queryParam.get("sort") || "";
 
   function handleCategoryChange(event) {
     const nextCategory = event.target.value;
@@ -28,6 +33,17 @@ export function Products() {
     setQueryParams(nextParams);
   }
 
+  function handleSortFilterChange(event) {
+    const nextSort = event.target.value;
+    const nextParams = new URLSearchParams(queryParam);
+    if (nextSort) {
+      nextParams.set("sort", nextSort);
+    } else {
+      nextParams.delete("sort");
+    }
+    setQueryParams(nextParams);
+  }
+
   const {
     data: products,
     isLoading,
@@ -36,32 +52,53 @@ export function Products() {
     // srchTerm and category both in the key means each combination gets
     // its own cache entry — otherwise switching either filter would
     // briefly show stale results cached under the previous filter
-    queryKey: ["products", srchTerm, category],
-    queryFn: () => fetchProducts(srchTerm, category),
+    queryKey: ["products", srchTerm, category, sort],
+    queryFn: () => fetchProducts(srchTerm, category, sort),
   });
 
   return (
     <div className="container">
-      {/* value/onChange here — not defaultValue — keeps the dropdown a
+      <div className="all-filters">
+        {/* value/onChange here — not defaultValue — keeps the dropdown a
           controlled input driven by the URL, so a back/forward nav or a
           category change from elsewhere stays in sync with what's shown */}
-      <div className="filters">
-        <label htmlFor="category-filter" className="filters-label">
-          Category
-        </label>
-        <select
-          id="category-filter"
-          className="category-filter"
-          value={category}
-          onChange={handleCategoryChange}
-        >
-          <option value="">All Categories</option>
-          {CATEGORIES.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
+        <div className="filters">
+          <label htmlFor="category-filter" className="filters-label">
+            Category
+          </label>
+          <select
+            id="category-filter"
+            className="category-filter"
+            value={category}
+            onChange={handleCategoryChange}
+          >
+            <option value="">All Categories</option>
+            {CATEGORIES.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filters">
+          <label htmlFor="sort-filter" className="filters-label">
+            Sort
+          </label>
+          <select
+            id="sort-filter"
+            className="category-filter"
+            value={sort}
+            onChange={handleSortFilterChange}
+          >
+            <option value="">Default</option>
+            {SORTPRICEVALUES.map((option) => (
+              <option key={option.key} value={option.key}>
+                {option.value}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {isLoading && <p>Loading ...</p>}
