@@ -13,12 +13,38 @@ const allowedFields = [
   "price",
 ];
 
+function buildSortSubQuery(sort) {
+  let orderBy = "";
+  if (sort === "price-asc") {
+    orderBy = "ORDER BY price ASC";
+  } else if (sort === "price-desc") {
+    orderBy = "ORDER BY price DESC";
+  } else if (sort) {
+    return null;
+  }
+  return orderBy;
+}
+
+function validatePageAndLimit(page, limit) {
+  //req.query gets page and limit as strings so convert them to number first
+  let pageNo = Number(page);
+  let limitVal = Number(limit);
+
+  pageNo = Number.isInteger(pageNo) ? pageNo : -1;
+  limitVal = Number.isInteger(limitVal) ? limitVal : -1;
+
+  if (pageNo < 1 || limitVal <= 0) {
+    return null;
+  }
+  return { normalizedPage: pageNo, normalizedLimit: limitVal };
+}
+
 // get all products and return them as JSON
 export async function getProducts(req, res) {
-  const { search, category, sort } = req.query;
-  console.log(req.query);
+  const { search, category, sort, page, limit } = req.query;
 
   const conditions = [];
+  let paginationConditions = "";
   const values = [];
   let orderBy = "";
 
@@ -41,13 +67,29 @@ export async function getProducts(req, res) {
     }
 
     // sort filter
+    const sortQuery = buildSortSubQuery(sort);
+    if (!sortQuery) {
+      return res.status(400).json({ error: "Invalid sort option" });
+    }
 
-    if (sort === "price-asc") {
-      orderBy = "ORDER BY price ASC";
-    } else if (sort === "price-desc") {
-      orderBy = "ORDER BY price DESC";
-    } else if (sort) {
-      return res.status(400).json({ error: "Invalid sort option." });
+    orderBy = sortQuery;
+
+    if (page && limit) {
+      const pagination = validatePageAndLimit(page, limit);
+      if (!pagination) {
+        return res.status(400).json({ error: "Invalid page and/or limit." });
+      }
+
+      const { normalizedPage, normalizedLimit } = pagination;
+
+      const offset = (normalizedPage - 1) * normalizedLimit;
+      let placeholder = values.length + 1;
+      paginationConditions += `LIMIT $${placeholder}`;
+      values.push(normalizedLimit);
+
+      placeholder = values.length + 1;
+      paginationConditions += ` OFFSET $${placeholder}`;
+      values.push(offset);
     }
 
     if (conditions.length > 0) {
@@ -56,6 +98,10 @@ export async function getProducts(req, res) {
 
     if (orderBy) {
       sql += " " + orderBy;
+    }
+
+    if (paginationConditions) {
+      sql += " " + paginationConditions;
     }
 
     const result = await pool.query(sql, values);
