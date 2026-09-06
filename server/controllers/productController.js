@@ -15,31 +15,51 @@ const allowedFields = [
 
 // get all products and return them as JSON
 export async function getProducts(req, res) {
-  const { search, category } = req.query;
+  const { search, category, sort } = req.query;
+  console.log(req.query);
+
+  const conditions = [];
+  const values = [];
+  let orderBy = "";
+
+  // base query
+  let sql = "SELECT * FROM products";
 
   try {
-    if (search && category) {
-      const result = await pool.query(
-        `SELECT * FROM products WHERE name ILIKE $1 AND category = $2`,
-        [`%${search}%`, category],
-      );
-      return res.json(result.rows);
-    } else if (search) {
-      const result = await pool.query(
-        `SELECT * FROM products WHERE name ILIKE $1`,
-        [`%${search}%`],
-      );
-      return res.json(result.rows);
-    } else if (category) {
-      const result = await pool.query(
-        `SELECT * FROM products WHERE category = $1`,
-        [category],
-      );
-      return res.json(result.rows);
+    // search filter
+    if (search) {
+      const placeholder = values.length + 1;
+      conditions.push(`name ILIKE $${placeholder}`);
+      values.push(`%${search}%`);
     }
 
-    const result = await pool.query("SELECT * FROM products");
-    res.json(result.rows);
+    // category filter
+    if (category) {
+      const placeholder = values.length + 1;
+      conditions.push(`category = $${placeholder}`);
+      values.push(category);
+    }
+
+    // sort filter
+
+    if (sort === "price-asc") {
+      orderBy = "ORDER BY price ASC";
+    } else if (sort === "price-desc") {
+      orderBy = "ORDER BY price DESC";
+    } else if (sort) {
+      return res.status(400).json({ error: "Invalid sort option." });
+    }
+
+    if (conditions.length > 0) {
+      sql += " WHERE " + conditions.join(" AND ");
+    }
+
+    if (orderBy) {
+      sql += " " + orderBy;
+    }
+
+    const result = await pool.query(sql, values);
+    return res.json(result.rows);
   } catch (error) {
     console.error("Error fetching products:", error);
     res.status(500).json({ error: "Failed to fetch products." });
