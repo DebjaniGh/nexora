@@ -18,6 +18,8 @@ export function Products() {
   const srchTerm = queryParam.get("search") || "";
   const category = queryParam.get("category") || "";
   const sort = queryParam.get("sort") || "";
+  const page = queryParam.get("page") || 1;
+  const limit = 6; //initial value of no of products to be shown on each page
 
   function handleCategoryChange(event) {
     const nextCategory = event.target.value;
@@ -52,8 +54,8 @@ export function Products() {
     // srchTerm and category both in the key means each combination gets
     // its own cache entry — otherwise switching either filter would
     // briefly show stale results cached under the previous filter
-    queryKey: ["products", srchTerm, category, sort],
-    queryFn: () => fetchProducts(srchTerm, category, sort),
+    queryKey: ["products", srchTerm, category, sort, page, limit],
+    queryFn: () => fetchProducts(srchTerm, category, sort, page, limit),
   });
 
   return (
@@ -105,11 +107,11 @@ export function Products() {
       {error && <p>{error.message}</p>}
       {!isLoading && !error && (
         <div className="products">
-          {products.length === 0 && (
+          {products.data.length === 0 && (
             <p className="no-products-msg ">No Products found.</p>
           )}
-          {products.length > 0 &&
-            products.map((product) => (
+          {products.data.length > 0 &&
+            products.data.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
         </div>

@@ -1,7 +1,7 @@
 // plain fetch wrapper — kept separate from Products.jsx so useQuery's
 // queryFn only ever needs a function reference, no inline logic
-export async function fetchProducts(search, category, sort) {
-  let baseUrl = "http://localhost:3000/api/products/";
+export async function fetchProducts(search, category, sort, page, limit) {
+  let baseUrl = "http://localhost:3000/api/products";
   const conditions = [];
 
   if (search) {
@@ -16,7 +16,15 @@ export async function fetchProducts(search, category, sort) {
     conditions.push(`sort=${sort}`);
   }
 
-  if (conditions) {
+  if (page) {
+    conditions.push(`page=${page}`);
+  }
+
+  if (limit) {
+    conditions.push(`limit=${limit}`);
+  }
+
+  if (conditions.length > 0) {
     baseUrl += "?" + conditions.join("&");
   }
 

@@ -13,16 +13,57 @@ const allowedFields = [
   "price",
 ];
 
-function buildSortSubQuery(sort) {
-  let orderBy = "";
-  if (sort === "price-asc") {
-    orderBy = "ORDER BY price ASC";
-  } else if (sort === "price-desc") {
-    orderBy = "ORDER BY price DESC";
-  } else if (sort) {
-    return null;
+const SORT_OPTIONS = {
+  "price-asc": "ORDER BY price ASC",
+  "price-desc": "ORDER BY price DESC",
+};
+
+function buildSearchCategoryFilters(search, category) {
+  const conditions = [];
+  const values = [];
+
+  // search filter
+  if (search) {
+    values.push(`%${search}%`);
+    conditions.push(`name ILIKE $${values.length}`);
   }
-  return orderBy;
+
+  // category filter
+  if (category) {
+    values.push(category);
+    conditions.push(`category = $${values.length}`);
+  }
+
+  const whereClause = conditions.length
+    ? `WHERE ${conditions.join(" AND ")}`
+    : "";
+  return { whereClause, values };
+}
+
+function buildProductsQuery({ search, category, sort, pageNo, limitVal }) {
+  const { whereClause, values } = buildSearchCategoryFilters(search, category);
+
+  const orderBy = SORT_OPTIONS[sort] ?? "";
+  const offset = (pageNo - 1) * limitVal;
+  values.push(limitVal);
+  let limitClause = `LIMIT $${values.length}`;
+
+  values.push(offset);
+  limitClause += ` OFFSET $${values.length}`;
+
+  const sql = ["SELECT * FROM products", whereClause, orderBy, limitClause]
+    .filter(Boolean) // removes all falsy values
+    .join(" "); // sepaarte each item with a space
+
+  return { sql, values };
+}
+
+function buildCountQuery({ search, category }) {
+  const { whereClause, values } = buildSearchCategoryFilters(search, category);
+  const sql = ["SELECT COUNT(*) FROM products", whereClause]
+    .filter(Boolean)
+    .join(" ");
+  return { sql, values };
 }
 
 function validatePageAndLimit(page, limit) {
@@ -43,69 +84,46 @@ function validatePageAndLimit(page, limit) {
 export async function getProducts(req, res) {
   const { search, category, sort, page, limit } = req.query;
 
-  const conditions = [];
-  let paginationConditions = "";
-  const values = [];
-  let orderBy = "";
+  if (sort && !SORT_OPTIONS[sort]) {
+    return res.status(400).json({ error: "Invalid sort options. " });
+  }
 
-  // base query
-  let sql = "SELECT * FROM products";
+  const pagination = validatePageAndLimit(page ?? 1, limit ?? 6);
+  if (!pagination) {
+    return res.status(400).json({ error: "Invalid page and/or limit." });
+  }
+
+  const { normalizedPage, normalizedLimit } = pagination;
+
+  // products query
+  const productsql = buildProductsQuery({
+    search,
+    category,
+    sort,
+    pageNo: normalizedPage,
+    limitVal: normalizedLimit,
+  });
+
+  const countSql = buildCountQuery({ search, category });
 
   try {
-    // search filter
-    if (search) {
-      const placeholder = values.length + 1;
-      conditions.push(`name ILIKE $${placeholder}`);
-      values.push(`%${search}%`);
-    }
+    const [result, countResult] = await Promise.all([
+      pool.query(productsql.sql, productsql.values),
+      pool.query(countSql.sql, countSql.values),
+    ]);
 
-    // category filter
-    if (category) {
-      const placeholder = values.length + 1;
-      conditions.push(`category = $${placeholder}`);
-      values.push(category);
-    }
+    const totalProducts = Number(countResult.rows[0].count);
+    const totalPages = Math.ceil(totalProducts / normalizedLimit);
 
-    // sort filter
-    const sortQuery = buildSortSubQuery(sort);
-    if (!sortQuery) {
-      return res.status(400).json({ error: "Invalid sort option" });
-    }
-
-    orderBy = sortQuery;
-
-    if (page && limit) {
-      const pagination = validatePageAndLimit(page, limit);
-      if (!pagination) {
-        return res.status(400).json({ error: "Invalid page and/or limit." });
-      }
-
-      const { normalizedPage, normalizedLimit } = pagination;
-
-      const offset = (normalizedPage - 1) * normalizedLimit;
-      let placeholder = values.length + 1;
-      paginationConditions += `LIMIT $${placeholder}`;
-      values.push(normalizedLimit);
-
-      placeholder = values.length + 1;
-      paginationConditions += ` OFFSET $${placeholder}`;
-      values.push(offset);
-    }
-
-    if (conditions.length > 0) {
-      sql += " WHERE " + conditions.join(" AND ");
-    }
-
-    if (orderBy) {
-      sql += " " + orderBy;
-    }
-
-    if (paginationConditions) {
-      sql += " " + paginationConditions;
-    }
-
-    const result = await pool.query(sql, values);
-    return res.json(result.rows);
+    return res.json({
+      data: result.rows,
+      paginationMetaData: {
+        page: normalizedPage,
+        limit: normalizedLimit,
+        totalProducts,
+        totalPages,
+      },
+    });
   } catch (error) {
     console.error("Error fetching products:", error);
     res.status(500).json({ error: "Failed to fetch products." });
