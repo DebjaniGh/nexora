@@ -19,7 +19,7 @@ export function Header() {
   const [srchTerm, setSrchTerm] = useState("");
   // only the setter is used here — the current "?search=" value is read
   // by Products.jsx via its own useSearchParams() call, not passed as a prop
-  const [, setQueryParams] = useSearchParams();
+  const [queryParam, setQueryParams] = useSearchParams();
 
   const { cart } = useContext(CartContext);
   const numItems = cart.reduce((total, item) => total + item.qty, 0);
@@ -31,11 +31,14 @@ export function Header() {
   // setQueryParams.
   useEffect(() => {
     const timer = setTimeout(() => {
+      const nextParams = new URLSearchParams(queryParam);
       if (srchTerm) {
-        setQueryParams({ search: srchTerm });
+        nextParams.set("search", srchTerm);
       } else {
-        setQueryParams({});
+        nextParams.delete("search");
       }
+      nextParams.set("page", 1); // if query changes, reset page to 1
+      setQueryParams(nextParams);
     }, 500);
 
     // cleanup fn

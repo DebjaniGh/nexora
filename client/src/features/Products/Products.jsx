@@ -32,6 +32,7 @@ export function Products() {
     } else {
       nextParams.delete("category");
     }
+    nextParams.set("page", 1); // whenever category changes, reset page to 1
     setQueryParams(nextParams);
   }
 
@@ -43,6 +44,19 @@ export function Products() {
     } else {
       nextParams.delete("sort");
     }
+    nextParams.set("page", 1); // whenever sort changes, reset page to 1
+    setQueryParams(nextParams);
+  }
+
+  function goToNextPage() {
+    const nextParams = new URLSearchParams(queryParam);
+    nextParams.set("page", Number(page) + 1);
+    setQueryParams(nextParams);
+  }
+
+  function goToPreviousPage() {
+    const nextParams = new URLSearchParams(queryParam);
+    nextParams.set("page", Number(page) - 1);
     setQueryParams(nextParams);
   }
 
@@ -57,6 +71,9 @@ export function Products() {
     queryKey: ["products", srchTerm, category, sort, page, limit],
     queryFn: () => fetchProducts(srchTerm, category, sort, page, limit),
   });
+
+  const currPage = products?.paginationMetaData?.page;
+  const totalPages = products?.paginationMetaData?.totalPages;
 
   return (
     <div className="container">
@@ -106,14 +123,27 @@ export function Products() {
       {isLoading && <p>Loading ...</p>}
       {error && <p>{error.message}</p>}
       {!isLoading && !error && (
-        <div className="products">
-          {products.data.length === 0 && (
-            <p className="no-products-msg ">No Products found.</p>
-          )}
-          {products.data.length > 0 &&
-            products.data.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+        <div className="container">
+          <div className="products">
+            {products.data.length === 0 && (
+              <p className="no-products-msg ">No Products found.</p>
+            )}
+            {products.data.length > 0 &&
+              products.data.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+          </div>
+          <div className="pagination-controls">
+            <button onClick={goToPreviousPage} disabled={currPage === 1}>
+              Previous Page
+            </button>
+            <span>
+              Page {currPage} of {totalPages}{" "}
+            </span>
+            <button onClick={goToNextPage} disabled={currPage === totalPages}>
+              Next Page
+            </button>
+          </div>
         </div>
       )}
     </div>
